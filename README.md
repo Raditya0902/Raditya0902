@@ -1,23 +1,23 @@
 <h1 align="center">Hi there, I'm Aditya Rallapalli 👋</h1>
 
 <p align="center">
-  <em>Building production AI systems — multi-agent pipelines, LLM safety, and real-time voice AI.</em>
+  <em>Building production AI systems and the infrastructure underneath them — multi-agent pipelines, LLM inference serving, and distributed systems.</em>
 </p>
 
 <p align="center">
   <a href="https://linkedin.com/in/aditya-rallapalli"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
   <a href="https://x.com/Raditya_1309"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter"/></a>
   <a href="mailto:aditya.rallapalli0902@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-  <a href="https://my-portfolio-steel-mu-uyd4gsi9wv.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://my-portfolio-ac2w.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white" alt="Portfolio"/></a>
 </p>
 
 ---
 
 ## 🙋‍♂️ About Me
 
-- 🔭 I'm currently working on **AI Agents, RAGs, and LLMs**
-- 🌱 I'm learning **System Design, Distributed Systems, Concurrency, Backend Engineering, and AWS**
-- 💬 Ask me about **AI Safety & Evals, Multi-Agent Systems, LLMs, RAG pipelines, or Backend Engineering**
+- 🔭 I'm currently working on **AI Agents, RAGs, LLM inference serving, and distributed systems infrastructure**
+- 🌱 I'm learning **System Design, Concurrency, Backend Engineering, and AWS**
+- 💬 Ask me about **AI Safety & Evals, Multi-Agent Systems, LLMs, RAG pipelines, LLM Inference Serving, or Backend/Distributed Systems**
 - 🎯 2026 Goal: **Break into AI/ML engineering and ship a production agent system at scale**
 - ⚡ Fun fact: **Big Tennis and Chess enthusiast — I'll happily watch a 6-hour live chess stream**
 
@@ -28,6 +28,7 @@
 **Languages**
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
@@ -40,6 +41,8 @@
 ![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
 ![OpenAI](https://img.shields.io/badge/LLMs-412991?style=flat-square&logo=openai&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![vLLM](https://img.shields.io/badge/vLLM-2E8B57?style=flat-square&logoColor=white)
+![PEFT](https://img.shields.io/badge/PEFT-6A0DAD?style=flat-square&logoColor=white)
 
 **Safety & Evals**
 
@@ -58,6 +61,8 @@
 ![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
 ![Apache Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
+![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
 
 **Databases & Tools**
 
@@ -65,6 +70,7 @@
 ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 ![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
 ![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B35?style=flat-square&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 ---
@@ -73,6 +79,10 @@
 
 | Project | Description | Stack | Link |
 |--------|-------------|-------|------|
+| ⚡ **vLLM Inference Benchmarking Harness** | Benchmarks LLM serving performance — throughput, latency percentiles, GPU memory, $/1M-token cost — for vLLM (fp16/AWQ/GPTQ) vs. a naive HuggingFace baseline; found and fixed a kernel-config bug causing a 3.5x throughput regression | vLLM, Python, Prometheus, Grafana, Docker | [Repo](https://github.com/Raditya0902/vLLM-inference-benchmarking-harness) |
+| 🗃️ **lsmdb** | LevelDB-style LSM-tree key-value store built from scratch in Go — WAL, per-SSTable Bloom filters, size-tiered compaction — benchmarked head-to-head against SQLite across 8 workloads | Go | [Repo](https://github.com/Raditya0902/lsmdb) |
+| 🧮 **Mini Feature Store** | Point-in-time correct ML feature store with Parquet offline storage, Redis online serving, and a YAML feature registry — built to prevent training-time data leakage in historical joins | Go, Redis, Parquet, PySpark | [Repo](https://github.com/Raditya0902/mini-feature-store) |
+| 📐 **PEFT Reasoning Comparison** | Controlled comparison of LoRA, DoRA, and IA3 against zero-shot/few-shot baselines on GSM8K math reasoning under a fixed compute budget, isolating the effect of adapter method from training scale | PyTorch, PEFT, Transformers | [Repo](https://github.com/Raditya0902/peft-reasoning-comparison) |
 | 🔐 **SentinelMesh** | Policy-enforced multi-agent orchestration with a custom Go Deep Prompt Inspection proxy — blocks prompt injection, PII leakage, and RBAC violations in real time | LangGraph, Go, ChromaDB, FastAPI, Docker | [Repo](https://github.com/Raditya0902/sentinelmesh) |
 | 🚨 **Incident Response System** | Fully autonomous AI pipeline that diagnoses production errors, generates & tests code patches, drafts customer replies, and opens a GitHub PR — with a human approval gate | LangGraph, Groq, ChromaDB, Streamlit, GitHub API | [Repo](https://github.com/Raditya0902/multi-agent-production-incident-response-system) |
 | 🏥 **Clinic Voice Agent** | Real-time phone voice agent for clinic appointment booking built on raw Twilio Media Streams — no hosted platform, full STT → LangGraph → TTS pipeline | Twilio, Deepgram, ElevenLabs, LangGraph, FastAPI | [Repo](https://github.com/Raditya0902/clinic-voice-agent) |

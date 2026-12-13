@@ -1,118 +1,144 @@
-<h1 align="center">Hi there, I'm Aditya Rallapalli 👋</h1>
+<div align="center">
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=58A6FF&center=true&vCenter=true&width=720&lines=Hi%2C+I'm+Aditya+Rallapalli+%F0%9F%91%8B;I+build+LLM+systems+and+the+infra+under+them;Inference+serving+%C2%B7+Multi-agent+pipelines+%C2%B7+AI+safety;I+write+the+prediction+down+first." alt="Typing intro" />
+
+**AI/ML Engineer · LLM Inference & Distributed Systems · MS Data Science @ Arizona State University (Dec 2026)**
+
+<a href="https://adityarallapalli.com"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+<a href="https://linkedin.com/in/aditya-rallapalli"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="mailto:aditya.rallapalli0902@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
+<a href="https://x.com/Raditya_1309"><img src="https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white" alt="X"/></a>
+
+</div>
+
+---
+
+### 👋 About
+
+I build production AI systems and measure them honestly. Every experiment I run follows the same loop: **write the prediction down, run it on real hardware against a measured noise floor, then explain the result down to the kernel or scheduler decision behind it.** Predictions that fail get reported as failed.
+
+- 🔭 **Working on:** LLM inference serving (vLLM, KV cache, tensor parallelism), multi-agent systems, and AI safety guardrails
+- 🧠 **Ask me about:** why your vLLM config is slower than it should be, prompt-injection defense, RAG evals, LSM trees
+- 💼 **Open to:** AI/ML Engineer, LLM Infrastructure, and Backend roles starting 2027
+- ♟️ **Off the clock:** tennis, and watching 6-hour live chess streams without regret
+
+---
+
+### ⭐ Flagship Work
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### ⚡ [llm-serving-perf](https://github.com/Raditya0902/llm-serving-perf)
+Measuring and explaining LLM serving performance on 7 NVIDIA GPU types (A40 → H100 SXM5) with vLLM.
+
+- Found a hidden **6.8x attention penalty** in mixed prefill/decode batches, confirmed with Nsight Compute DRAM counters; a one-flag backend switch gave **+60% throughput**
+- Showed TP=2 is a **1.65x win on NVLink but 0.70x on PCIe**
+- 49-run capacity study with **pre-registered predictions** and a 0.8% A/A noise floor
+
+`vLLM` `CUDA` `NCCL` `Nsight` `PyTorch`
+
+</td>
+<td width="50%" valign="top">
+
+#### 🔐 [SentinelMesh](https://github.com/Raditya0902/sentinelmesh)
+Policy-enforced multi-agent orchestration with a custom **Go Deep Prompt Inspection proxy** sitting between agents and tools.
+
+- Blocks prompt injection, PII leakage, and RBAC violations in real time
+- Policy enforcement lives outside the LLM, so a jailbroken agent still can't act out of bounds
+
+`LangGraph` `Go` `ChromaDB` `FastAPI` `Docker`
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+#### 🚨 [Incident Response System](https://github.com/Raditya0902/multi-agent-production-incident-response-system)
+Autonomous incident pipeline: diagnoses production errors, generates and tests a patch, drafts the customer reply, and opens a GitHub PR, with a **human-in-the-loop approval gate** before anything ships.
+
+`LangGraph` `Groq` `ChromaDB` `GitHub API` `Streamlit`
+
+</td>
+<td width="50%" valign="top">
+
+#### 🗃️ [lsmdb](https://github.com/Raditya0902/lsmdb)
+LevelDB-style LSM-tree key-value store **built from scratch in Go**: WAL, per-SSTable Bloom filters, size-tiered compaction. Benchmarked head-to-head against SQLite across 10 workloads.
+
+`Go` `Storage Engines` `Benchmarking`
+
+</td>
+</tr>
+</table>
+
+---
+
+### 🧩 More Projects
+
+**LLM Inference & Systems**
+| Project | What it shows |
+|---|---|
+| [vLLM Benchmarking Harness](https://github.com/Raditya0902/vLLM-inference-benchmarking-harness) | Throughput, latency percentiles, GPU memory and $/1M tokens for vLLM (fp16/AWQ/GPTQ) vs. HF baseline. Found and fixed a kernel-config bug behind a **4.2x regression** (recovered to 2187.9 tok/s @ c=32) |
+| [Mini Feature Store](https://github.com/Raditya0902/mini-feature-store) | Point-in-time correct feature store (Parquet offline, Redis online, YAML registry) that prevents training-time leakage in historical joins |
+
+**Agents**
+| Project | What it shows |
+|---|---|
+| [Computer-Use Automation Agent](https://github.com/Raditya0902/interface-ai-computer-use-agent) | LLM discovers a UI workflow **once**, records it as a typed, versioned artifact, then replays it deterministically with no model in the loop. Human escalation hands over the same live browser session. 564 tests |
+| [Clinic Voice Agent](https://github.com/Raditya0902/clinic-voice-agent) | Real-time phone agent on raw Twilio Media Streams: STT → LangGraph → TTS, no hosted voice platform |
+
+**RAG & Evals**
+| Project | What it shows |
+|---|---|
+| [RAG RBAC Chatbot](https://github.com/Raditya0902/rag-rbac-chatbot) | Namespace-scoped retrieval, JWT auth, hybrid BM25 + vector search, PII redaction, Llama Guard. **RAGAS faithfulness 0.91** |
+| [Chess Fundamentals RAG Tutor](https://github.com/Raditya0902/chess-fundamentals-rag-tutor) | Multi-modal RAG retrieving by text **and** board position (FEN). 91.7% FEN extraction, 0.875 hit rate; faithfulness missed target (0.65 vs 0.75) and the root cause is documented |
+
+**ML Research**
+| Project | What it shows |
+|---|---|
+| [PEFT Reasoning Comparison](https://github.com/Raditya0902/peft-reasoning-comparison) | LoRA vs DoRA vs IA3 vs zero/few-shot on GSM8K under a fixed compute budget |
+| [Diffusion Code Refactoring](https://github.com/Raditya0902/diffuse-refactor) | Discrete diffusion decoding (LLaDA 1.5 + Path-Guided Unmasking) vs. autoregressive baselines on code refactoring |
+
+**Data Science**
+| Project | What it shows |
+|---|---|
+| [ShopSphere DS Portfolio](https://github.com/Raditya0902/shopsphere-ds-portfolio) | Three case studies on one shared synthetic business: A/B testing with CUPED (**+6.9% conversion, p=0.036**), hierarchical forecasting (**78–90% lower inventory cost**), and a churn model served via MLflow + FastAPI with drift monitoring (**AUC 0.74 vs 0.57**) |
+
+---
+
+### 🛠️ Tech Stack
 
 <p align="center">
-  <em>Building production AI systems and the infrastructure underneath them — multi-agent pipelines, LLM inference serving, and distributed systems.</em>
+  <img src="https://skillicons.dev/icons?i=py,go,ts,java,cpp,pytorch,fastapi,docker,kubernetes,kafka,redis,aws,postgres,mongodb,grafana,prometheus,git,linux&perline=9" alt="Tech stack" />
 </p>
 
 <p align="center">
-  <a href="https://linkedin.com/in/aditya-rallapalli"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-  <a href="https://x.com/Raditya_1309"><img src="https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white" alt="Twitter"/></a>
-  <a href="mailto:aditya.rallapalli0902@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/></a>
-  <a href="https://adityarallapalli.com"><img src="https://img.shields.io/badge/Portfolio-000000?style=for-the-badge&logo=About.me&logoColor=white" alt="Portfolio"/></a>
+  <b>AI / LLM:</b> vLLM · PyTorch · HF Transformers · PEFT · LangGraph · LangChain · ChromaDB<br/>
+  <b>Safety & Evals:</b> Llama Guard · Prompt-injection defense · PII redaction · RAGAS · LangSmith<br/>
+  <b>Profiling & Infra:</b> Nsight Systems / Compute · NCCL · Prometheus · Grafana · Spark · Neo4j
 </p>
 
 ---
 
-## 🙋‍♂️ About Me
-
-- 🔭 I'm currently working on **AI Agents, RAGs, LLM inference serving, and distributed systems infrastructure**
-- 🌱 I'm learning **System Design, Concurrency, Backend Engineering, and AWS**
-- 💬 Ask me about **AI Safety & Evals, Multi-Agent Systems, LLMs, RAG pipelines, LLM Inference Serving, or Backend/Distributed Systems**
-- 🎯 2026 Goal: **Break into AI/ML engineering and ship a production agent system at scale**
-- ⚡ Fun fact: **Big Tennis and Chess enthusiast — I'll happily watch a 6-hour live chess stream**
-
----
-
-## 🛠️ Tech Stack
-
-**Languages**
-
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![C](https://img.shields.io/badge/C-00599C?style=flat-square&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-
-**AI / ML**
-
-![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![OpenAI](https://img.shields.io/badge/LLMs-412991?style=flat-square&logo=openai&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![vLLM](https://img.shields.io/badge/vLLM-2E8B57?style=flat-square&logoColor=white)
-![PEFT](https://img.shields.io/badge/PEFT-6A0DAD?style=flat-square&logoColor=white)
-
-**Safety & Evals**
-
-![Prompt Injection Defense](https://img.shields.io/badge/Prompt%20Injection%20Defense-FF4B4B?style=flat-square&logoColor=white)
-![Llama Guard](https://img.shields.io/badge/Llama%20Guard-0467DF?style=flat-square&logo=meta&logoColor=white)
-![PII Redaction](https://img.shields.io/badge/PII%20Redaction-6A0DAD?style=flat-square&logoColor=white)
-![RAGAS](https://img.shields.io/badge/RAGAS%20Evals-00C853?style=flat-square&logoColor=white)
-![LangSmith](https://img.shields.io/badge/LangSmith-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
-
-**Systems & Infra**
-
-![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
-![Apache Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
-![Apache Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
-![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white)
-![Grafana](https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white)
-
-**Databases & Tools**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Neo4j](https://img.shields.io/badge/Neo4j-008CC1?style=flat-square&logo=neo4j&logoColor=white)
-![ChromaDB](https://img.shields.io/badge/ChromaDB-FF6B35?style=flat-square&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-
----
-
-## 📌 Featured Projects
-
-| Project | Description | Stack | Link |
-|--------|-------------|-------|------|
-| ⚡ **vLLM Inference Benchmarking Harness** | Benchmarks LLM serving performance — throughput, latency percentiles, GPU memory, $/1M-token cost — for vLLM (fp16/AWQ/GPTQ) vs. a naive HuggingFace baseline; found and fixed a kernel-config bug causing a 4.2x throughput regression, recovering to 2187.9 tok/s at concurrency 32 | vLLM, Python, Prometheus, Grafana, Docker | [Repo](https://github.com/Raditya0902/vLLM-inference-benchmarking-harness) |
-| 🗃️ **lsmdb** | LevelDB-style LSM-tree key-value store built from scratch in Go — WAL, per-SSTable Bloom filters, size-tiered compaction — benchmarked head-to-head against SQLite across 10 workloads | Go | [Repo](https://github.com/Raditya0902/lsmdb) |
-| 🧮 **Mini Feature Store** | Point-in-time correct ML feature store with Parquet offline storage, Redis online serving, and a YAML feature registry — built to prevent training-time data leakage in historical joins | Go, Redis, Parquet, PySpark | [Repo](https://github.com/Raditya0902/mini-feature-store) |
-| 📐 **PEFT Reasoning Comparison** | Controlled comparison of LoRA, DoRA, and IA3 against zero-shot/few-shot baselines on GSM8K math reasoning under a fixed compute budget, isolating the effect of adapter method from training scale | PyTorch, PEFT, Transformers | [Repo](https://github.com/Raditya0902/peft-reasoning-comparison) |
-| 🔐 **SentinelMesh** | Policy-enforced multi-agent orchestration with a custom Go Deep Prompt Inspection proxy — blocks prompt injection, PII leakage, and RBAC violations in real time | LangGraph, Go, ChromaDB, FastAPI, Docker | [Repo](https://github.com/Raditya0902/sentinelmesh) |
-| 🚨 **Incident Response System** | Autonomous incident-response pipeline with a human-in-the-loop approval gate — diagnoses production errors, generates & tests code patches, drafts customer replies, and opens a GitHub PR before any code ships | LangGraph, Groq, ChromaDB, Streamlit, GitHub API | [Repo](https://github.com/Raditya0902/multi-agent-production-incident-response-system) |
-| 🏥 **Clinic Voice Agent** | Real-time phone voice agent for clinic appointment booking built on raw Twilio Media Streams — no hosted platform, full STT → LangGraph → TTS pipeline | Twilio, Deepgram, ElevenLabs, LangGraph, FastAPI | [Repo](https://github.com/Raditya0902/clinic-voice-agent) |
-| 🔒 **RAG RBAC Chatbot** | Enterprise knowledge-base chatbot with namespace-scoped retrieval, JWT auth, hybrid BM25 + vector search, PII redaction, and Llama Guard safety — RAGAS faithfulness 0.91 | LangChain, ChromaDB, FastAPI, Redis, Streamlit | [Repo](https://github.com/Raditya0902/rag-rbac-chatbot) |
-| ♟️ **Chess Fundamentals RAG Tutor** | Multi-modal RAG chess tutor over Capablanca's *Chess Fundamentals* — retrieves by text AND board-position (FEN) similarity, then a 4-agent LangGraph pipeline classifies position, checks a proposed move, and coaches with visible hedging on unverified content; 91.7% FEN-extraction accuracy, retrieval hit-rate 0.875, though Faithfulness (0.65) missed its 0.75 target — investigated and attributed to judge-model scoring limitations, not a prompt defect | LangGraph, Groq, Gemini Vision, ChromaDB, FastAPI, Streamlit | [Repo](https://github.com/Raditya0902/chess-fundamentals-rag-tutor) |
-| 🧬 **Non-Linear Code Refactoring** | Evaluated discrete diffusion decoding (LLaDA 1.5 + Path-Guided Unmasking) against autoregressive baselines on controlled code-refactoring benchmarks — reached 1.0000 coherence / 0.9986 AST similarity vs. a DeepSeek-Coder-6.7B AR baseline that completed 1 of 2 RefactorBench tasks | LLaDA 1.5, PyTorch, Transformers | [Repo](https://github.com/Raditya0902/diffuse-refactor) |
-
----
-
-## 📊 GitHub Stats
+### 📈 Activity
 
 <p align="center">
-  <img src="https://github-readme-stats-salesp07.vercel.app/api?username=Raditya0902&show_icons=true&theme=tokyonight&hide_border=true" width="48%" alt="GitHub Stats"/>
-  <img src="https://github-readme-stats-salesp07.vercel.app/api/top-langs/?username=Raditya0902&layout=compact&theme=tokyonight&hide_border=true" width="48%" alt="Top Languages"/>
+  <img src="https://streak-stats.demolab.com?user=Raditya0902&theme=tokyonight&hide_border=true" alt="GitHub streak" width="60%" />
 </p>
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com?user=Raditya0902&theme=tokyonight&hide_border=true" width="60%" alt="GitHub Streak"/>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Raditya0902/Raditya0902/output/github-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Raditya0902/Raditya0902/output/github-snake.svg" />
+    <img alt="Contribution snake" src="https://raw.githubusercontent.com/Raditya0902/Raditya0902/output/github-snake.svg" />
+  </picture>
 </p>
 
 ---
 
-## 🤝 Let's Connect
+<div align="center">
 
-I'm always open to interesting conversations, collaboration, or just a friendly chat.
+**Let's talk LLM infra, agents, or chess openings.** 📫 [aditya.rallapalli0902@gmail.com](mailto:aditya.rallapalli0902@gmail.com)
 
-📫 Reach me at **aditya.rallapalli0902@gmail.com** or connect on [LinkedIn](https://linkedin.com/in/aditya-rallapalli).
-
----
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=Raditya0902&style=flat-square&color=blue" alt="Profile views"/>
-</p>
+</div>

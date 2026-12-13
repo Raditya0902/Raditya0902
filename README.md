@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=58A6FF&center=true&vCenter=true&width=720&lines=Hi%2C+I'm+Aditya+Rallapalli+%F0%9F%91%8B;I+build+LLM+systems+and+the+infra+under+them;Inference+serving+%C2%B7+Multi-agent+pipelines+%C2%B7+AI+safety;I+write+the+prediction+down+first." alt="Typing intro" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Hi%2C+I'm+Aditya+Rallapalli+%F0%9F%91%8B;I+build+LLM+systems+and+the+infra+under+them;Inference+serving+%C2%B7+Multi-agent+pipelines+%C2%B7+AI+safety;I+write+the+prediction+down+first." alt="Typing intro" />
 
 **AI/ML Engineer · LLM Inference & Distributed Systems · MS Data Science @ Arizona State University (Dec 2026)**
 
